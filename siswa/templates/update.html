@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Data Siswa</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl shadow-slate-100/50 border border-slate-200 w-full max-w-md">
+        <h2 class="text-2xl font-bold text-slate-900 mb-1 flex items-center gap-2">
+            <span>📝</span> Edit Data Siswa (ID: {{ siswa.id }})
+        </h2>
+        <p class="text-sm text-slate-500 mb-6">Ubah data siswa di bawah ini kemudian klik Simpan Perubahan.</p>
+        
+        <form method="POST" action="{% url 'siswa_update' siswa.id %}" class="space-y-5">
+            {% csrf_token %}
+            
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Siswa</label>
+                <input type="text" name="nama" value="{{ siswa.nama }}" required
+                    class="w-full px-4 py-2.5 border border-slate-300 rounded-xl shadow-sm focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 text-sm text-slate-900 transition-all">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Umur</label>
+                <input type="number" name="umur" value="{{ siswa.umur }}" required
+                    class="w-full px-4 py-2.5 border border-slate-300 rounded-xl shadow-sm focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 text-sm text-slate-900 transition-all">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tanggal Lahir</label>
+                <input type="date" name="tgl_lahir" value="{{ siswa.tgl_lahir|date:'Y-m-d' }}" required
+                    class="w-full px-4 py-2.5 border border-slate-300 rounded-xl shadow-sm focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 text-sm text-slate-900 transition-all">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Status Kehadiran</label>
+                <div class="grid grid-cols-2 gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    
+                    <label class="flex items-center justify-center gap-2 cursor-pointer bg-white px-3 py-2.5 rounded-lg border border-slate-200 shadow-sm hover:bg-blue-50/50 hover:border-blue-300 transition-all group">
+                        <input type="radio" name="status_hadir" value="True" {% if siswa.status_hadir %}checked{% endif %} 
+                            class="w-4 h-4 text-blue-600 accent-blue-600 cursor-pointer">
+                        <span class="text-xs font-bold text-slate-600 group-hover:text-blue-600">Present</span>
+                    </label>
+
+                    <label class="flex items-center justify-center gap-2 cursor-pointer bg-white px-3 py-2.5 rounded-lg border border-slate-200 shadow-sm hover:bg-blue-50/50 hover:border-blue-300 transition-all group">
+                        <input type="radio" name="status_hadir" value="False" {% if not siswa.status_hadir %}checked{% endif %} 
+                            class="w-4 h-4 text-blue-600 accent-blue-600 cursor-pointer">
+                        <span class="text-xs font-bold text-slate-600 group-hover:text-blue-600">Absent</span>
+                    </label>
+
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nilai Akhir</label>
+                <input type="number" step="0.01" name="nilai_akhir" value="{{ siswa.nilai_akhir }}" required
+                    class="w-full px-4 py-2.5 border border-slate-300 rounded-xl shadow-sm focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 text-sm text-slate-900 transition-all">
+            </div>
+
+            <div class="flex items-center gap-3 pt-5 border-t border-slate-100">
+                <button type="submit" 
+                    class="w-full py-2.5 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-xl text-sm shadow-md shadow-yellow-500/20 transition-all active:scale-[0.98]">
+                    Simpan Perubahan
+                </button>
+                <a href="{% url 'siswa_list' %}" 
+                    class="w-full py-2.5 bg-white hover:bg-slate-50 text-slate-600 font-medium rounded-xl border border-slate-300 text-sm transition-all text-center">
+                    Batal
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

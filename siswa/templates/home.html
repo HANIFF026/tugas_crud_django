@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Dashboard Siswa</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <header class="dashboard-header">
+            <div class="header-title">
+                <h1>Daftar Siswa</h1>
+                <p>Manajemen data kehadiran serta rekapitulasi nilai akhir</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary">Unduh Excel</button>
+                <a href="{% url 'siswa_create' %}" class="btn btn-primary" style="text-decoration: none; display: inline-block; text-align: center;">+ Tambah Siswa</a>
+            </div>
+        </header>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Umur</th>
+                        <th>Tgl Lahir</th>
+                        <th>Status Hadir</th>
+                        <th>Nilai Akhir</th>
+                        <th style="text-align: center;">Aksi</th> </tr>
+                </thead>
+                <tbody>
+                    {% for s in siswa %}
+                    <tr>
+                        <td class="td-id">{{ s.id }}</td>
+                        <td class="td-nama">{{ s.nama }}</td>
+                        <td class="td-umur">{{ s.umur }} thn</td>
+                        
+                        <td class="td-tgl {% if not s.tgl_lahir %}text-none{% endif %}">
+                            {{ s.tgl_lahir|default:"None" }}
+                        </td>
+
+                        <td>
+                            {% if s.status_hadir %}
+                                <span class="badge badge-success">True</span>
+                            {% else %}
+                                <span class="badge badge-danger">False</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if s.nilai_akhir >= 75 %}
+                                <span class="score-pill score-high">{{ s.nilai_akhir }}</span>
+                            {% elif s.nilai_akhir > 0 %}
+                                <span class="score-pill score-medium">{{ s.nilai_akhir }}</span>
+                            {% else %}
+                                <span class="score-pill score-zero">0</span>
+                            {% endif %}
+                        </td>
+
+                        <td style="text-align: center; white-space: nowrap;">
+                            <a href="{% url 'siswa_update' s.id %}" class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px; text-decoration: none; background-color: #007bff; border-color: #007bff; color: white; margin-right: 4px;">
+                                ✏️ Edit
+                            </a>
+                            <a href="{% url 'siswa_delete' s.id %}" class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px; text-decoration: none; background-color: #dc3545; border-color: #dc3545; color: white;">
+                                🗑️ Hapus
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 20px; color: #666;">Belum ada data siswa.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
